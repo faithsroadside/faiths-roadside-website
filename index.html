@@ -19,6 +19,7 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--chrome);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;padding-bottom:86px}
 a{color:inherit}
+.promo-bar{display:none;text-align:center;font-weight:900;padding:12px 16px;background:linear-gradient(135deg,var(--violet),var(--purple));color:#fff}
 .topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;background:rgba(7,3,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .brand{font-weight:800;letter-spacing:.02em;font-size:1rem}
 .brand span{color:var(--pink)}
@@ -94,8 +95,9 @@ footer .slogan{color:var(--pink);font-style:italic;margin-bottom:8px}
 </style>
 </head>
 <body>
+<div class="promo-bar" id="promoBar" role="banner"></div>
 <header class="topbar">
-  <div class="brand">Faith's <span>Roadside Services</span></div>
+  <div class="brand" id="brandName">Faith's <span>Roadside Services</span></div>
   <div class="top-actions">
     <span class="status-pill" id="busyStatus"><span class="status-dot"></span><span data-en="24/7 — request online or call" data-es="24/7 — pida en línea o llame">24/7 — request online or call</span></span>
     <button class="langbtn" id="langToggle" type="button" aria-label="Cambiar a español">ES</button>
@@ -106,8 +108,8 @@ footer .slogan{color:var(--pink);font-style:italic;margin-bottom:8px}
 <div class="hero">
   <img class="banner" src="assets/banner.jpg" alt="Faith's Roadside Services — Memphis and surrounding areas, 24/7, call 901-827-8981">
   <div class="hero-copy">
-    <h1><span data-en="Stranded in Memphis?" data-es="¿Varado en Memphis?">Stranded in Memphis?</span><br><span class="glow" data-en="Faith lifts you up." data-es="Faith te levanta.">Faith lifts you up.</span></h1>
-    <p class="lede" data-en="Jump starts, lockouts, spare tire changes and mobile oil changes — 24 hours a day, 7 days a week, anywhere in Memphis. Family owned, faith based, honest pricing, and we treat you like our own. Request help online with Grace, our virtual dispatch — she walks you through setup, confirms everything back to you, and alerts us instantly." data-es="Arranques, aperturas de vehículos, cambios de llanta de repuesto y cambios de aceite móviles — 24 horas al día, 7 días a la semana, en todo Memphis. Empresa familiar, basada en la fe, precios honestos. Pida ayuda en línea con Grace, nuestra despachadora virtual.">Jump starts, lockouts, spare tire changes and mobile oil changes — 24 hours a day, 7 days a week, anywhere in Memphis. Family owned, faith based, honest pricing, and we treat you like our own. Request help online with Grace, our virtual dispatch — she walks you through setup, confirms everything back to you, and alerts us instantly.</p>
+    <h1 id="siteHeadline"><span data-en="Stranded in Memphis?" data-es="¿Varado en Memphis?">Stranded in Memphis?</span><br><span class="glow" data-en="Faith lifts you up." data-es="Faith te levanta.">Faith lifts you up.</span></h1>
+    <p class="lede" id="siteSubheadline" data-en="Jump starts, lockouts, spare tire changes and mobile oil changes — 24 hours a day, 7 days a week, anywhere in Memphis. Family owned, faith based, honest pricing, and we treat you like our own. Request help online with Grace, our virtual dispatch — she walks you through setup, confirms everything back to you, and alerts us instantly." data-es="Arranques, aperturas de vehículos, cambios de llanta de repuesto y cambios de aceite móviles — 24 horas al día, 7 días a la semana, en todo Memphis. Empresa familiar, basada en la fe, precios honestos. Pida ayuda en línea con Grace, nuestra despachadora virtual.">Jump starts, lockouts, spare tire changes and mobile oil changes — 24 hours a day, 7 days a week, anywhere in Memphis. Family owned, faith based, honest pricing, and we treat you like our own. Request help online with Grace, our virtual dispatch — she walks you through setup, confirms everything back to you, and alerts us instantly.</p>
     <div class="cta-row">
       <a class="callbtn cta-big" href="https://faiths-roadside-dispatch.onrender.com/grace" data-en="Request Roadside Help Online" data-es="Pedir ayuda en línea">Request Roadside Help Online</a>
       <a class="cta-ghost" href="tel:+19018278981"><span data-en="Call Now" data-es="Llame ahora">Call Now</span> — 901-827-8981</a>
@@ -125,28 +127,28 @@ footer .slogan{color:var(--pink);font-style:italic;margin-bottom:8px}
   <h2 data-en="Services &amp; Honest Prices" data-es="Servicios y precios honestos">Services &amp; Honest Prices</h2>
   <p class="sub" data-en="Starting-at prices, told straight before we roll. No surprises." data-es="Precios desde, dichos claro antes de salir. Sin sorpresas.">Starting-at prices, told straight before we roll. No surprises.</p>
   <div class="grid">
-    <div class="card">
+    <div class="card" data-service-card="0">
       <div class="icon">🔋</div>
       <h3 data-en="Battery Jump Start" data-es="Arranque de batería">Battery Jump Start</h3>
       <p data-en="Dead battery on a cold morning or in a dark parking lot? We come to you and get you started." data-es="¿Batería muerta? Vamos a donde esté y lo arrancamos.">Dead battery on a cold morning or in a dark parking lot? We come to you and get you started.</p>
       <div class="price"><small data-en="Starting at" data-es="Desde">Starting at</small><span data-price="jump">$50</span></div>
       <a href="https://faiths-roadside-dispatch.onrender.com/grace" data-en="Request a jump start online →" data-es="Pedir arranque en línea →">Request a jump start online →</a>
     </div>
-    <div class="card">
+    <div class="card" data-service-card="1">
       <div class="icon">🔑</div>
       <h3 data-en="Vehicle Lockout" data-es="Apertura de vehículo">Vehicle Lockout</h3>
       <p data-en="Keys locked in the car? We get you back in — carefully, professionally, any hour. Please have ID or proof you own the vehicle or have permission to be in it." data-es="¿Llaves dentro del carro? Lo abrimos con cuidado, a cualquier hora. Tenga identificación o prueba de propiedad.">Keys locked in the car? We get you back in — carefully, professionally, any hour. Please have ID or proof you own the vehicle or have permission to be in it.</p>
       <div class="price"><small data-en="Starting at" data-es="Desde">Starting at</small><span data-price="lockout">$35</span></div>
       <a href="https://faiths-roadside-dispatch.onrender.com/grace" data-en="Request a lockout online →" data-es="Pedir apertura en línea →">Request a lockout online →</a>
     </div>
-    <div class="card">
+    <div class="card" data-service-card="2">
       <div class="icon">🛞</div>
       <h3 data-en="Spare Tire Change" data-es="Cambio de llanta de repuesto">Spare Tire Change</h3>
       <p data-en="Flat on the side of the road? We swap on your spare and check your air before you roll. We change flat-to-spare; we don't sell tires." data-es="¿Llanta ponchada? Ponemos su repuesto y revisamos el aire. No vendemos llantas.">Flat on the side of the road? We swap on your spare and check your air before you roll. We change flat-to-spare; we don't sell tires.</p>
       <div class="price"><small data-en="Starting at" data-es="Desde">Starting at</small><span data-price="tire">$45</span></div>
       <a href="https://faiths-roadside-dispatch.onrender.com/grace" data-en="Request a tire change online →" data-es="Pedir cambio de llanta en línea →">Request a tire change online →</a>
     </div>
-    <div class="card">
+    <div class="card" data-service-card="3">
       <div class="icon">🛢️</div>
       <h3 data-en="Mobile Oil Change" data-es="Cambio de aceite móvil">Mobile Oil Change</h3>
       <p data-en="We come to your home or job and change your oil on the spot. Labor only — you supply all oil supplies (oil, filter, etc.) and handle disposal of the old oil." data-es="Vamos a su casa o trabajo. Solo mano de obra — usted trae el aceite, filtro y todo, y se encarga de desechar el aceite usado.">We come to your home or job and change your oil on the spot. Labor only — you supply all oil supplies (oil, filter, etc.) and handle disposal of the old oil.</p>
@@ -194,7 +196,7 @@ footer .slogan{color:var(--pink);font-style:italic;margin-bottom:8px}
 
 <section id="area">
   <h2 data-en="Service Area" data-es="Área de servicio">Service Area</h2>
-  <p class="sub" data-en="Memphis and surrounding areas, 24/7. Office hours Mon–Fri 7:30 a.m.–5:30 p.m.; roadside service never closes." data-es="Memphis y áreas cercanas, 24/7. Oficina lun–vie 7:30 a.m.–5:30 p.m.; el servicio en carretera nunca cierra.">Memphis and surrounding areas, 24/7. Office hours Mon–Fri 7:30 a.m.–5:30 p.m.; roadside service never closes.</p>
+  <p class="sub" id="areaHours" data-en="Memphis and surrounding areas, 24/7. Office hours Mon–Fri 7:30 a.m.–5:30 p.m.; roadside service never closes." data-es="Memphis y áreas cercanas, 24/7. Oficina lun–vie 7:30 a.m.–5:30 p.m.; el servicio en carretera nunca cierra.">Memphis and surrounding areas, 24/7. Office hours Mon–Fri 7:30 a.m.–5:30 p.m.; roadside service never closes.</p>
   <div class="panel">
     <p style="text-align:center" data-en="Not sure if you're in range? Ask Grace or call — if we can get to you safely, we will." data-es="¿No sabe si llegamos hasta usted? Pregunte a Grace o llame.">Not sure if you're in range? Ask Grace or call — if we can get to you safely, we will.</p>
     <div class="areas">
@@ -282,7 +284,7 @@ footer .slogan{color:var(--pink);font-style:italic;margin-bottom:8px}
 </div>
 
 <footer>
-  <div class="slogan">"When the Road Lets You Down, Faith Lifts You Up."</div>
+  <div class="slogan" id="siteSlogan">"When the Road Lets You Down, Faith Lifts You Up."</div>
   <div>Faith's Roadside Services · Memphis, Tennessee · 24/7 · Philippians 4:13</div>
   <div><a href="tel:+19018278981">901-827-8981</a> · <a href="mailto:faithsroadside@muse.ai">faithsroadside@muse.ai</a> · <span data-en="Jump Starts · Lockouts · Spare Tires · Mobile Oil Changes" data-es="Arranques · Aperturas · Llantas de repuesto · Aceite móvil">Jump Starts · Lockouts · Spare Tires · Mobile Oil Changes</span></div>
   <div style="margin-top:8px"><a href="https://faiths-roadside-dispatch.onrender.com/grace" data-en="Request help online with Grace" data-es="Pida ayuda en línea con Grace">Request help online with Grace</a> · <a href="https://faiths-roadside-dispatch.onrender.com/fleet.html" data-en="Fleet sign-in" data-es="Cuenta de flota">Fleet sign-in</a></div>
@@ -342,18 +344,82 @@ footer .slogan{color:var(--pink);font-style:italic;margin-bottom:8px}
   }
   // Live prices from dispatch when reachable; starting-at prices above
   // stay as the honest fallback if the fetch is blocked or offline.
-  fetch(DISPATCH+'/api/tenant-config').then(function(r){return r.ok?r.json():null;}).then(function(cfg){
-    if(!cfg||!Array.isArray(cfg.services)) return;
-    cfg.services.forEach(function(s){
-      var n=String(s.name||'').toLowerCase(), p=Math.round((s.price_cents||0)/100);
-      if(!p) return;
-      if(n.indexOf('jump')>-1) prices.jump=p;
-      else if(n.indexOf('lockout')>-1) prices.lockout=p;
-      else if(n.indexOf('tire')>-1) prices.tire=p;
-      else if(n.indexOf('oil')>-1) prices.oil=p;
-    });
-    applyPrices();
-  }).catch(function(){});
+  function applyConfig(cfg){
+    if(!cfg) return;
+    var tg=cfg.website_toggles||{};
+    function show(sel,on){document.querySelectorAll(sel).forEach(function(el){el.style.display=on?'':'none';});}
+    if(tg.services!==undefined) show('#services',!!tg.services);
+    if(tg.prices!==undefined) show('.price',!!tg.prices);
+    if(tg.estimate!==undefined) show('#estimate',!!tg.estimate);
+    if(tg.gallery!==undefined) show('#gallery',!!tg.gallery);
+    if(tg.reviews!==undefined) show('#reviews',!!tg.reviews);
+    if(tg.membership_fleet!==undefined) show('#accounts',!!tg.membership_fleet);
+    if(tg.faq!==undefined) show('#faq',!!tg.faq);
+    if(tg.spanish!==undefined) show('#langToggle',!!tg.spanish);
+    if(tg.grace_bubble!==undefined) show('.grace-bubble',!!tg.grace_bubble);
+    if(tg.sticky_bar!==undefined) show('.sticky-call',!!tg.sticky_bar);
+    var promo=document.getElementById('promoBar');
+    if(cfg.website_promo_enabled&&cfg.website_promo_text){
+      promo.textContent=cfg.website_promo_text; promo.style.display='block';
+    } else promo.style.display='none';
+    if(cfg.website_headline){
+      var h=document.getElementById('siteHeadline');
+      h.textContent=cfg.website_headline;
+      h.removeAttribute('data-en'); h.removeAttribute('data-es');
+      h.querySelectorAll('[data-en]').forEach(function(el){el.removeAttribute('data-en');el.removeAttribute('data-es');});
+    }
+    if(cfg.website_subheadline){
+      var lede=document.getElementById('siteSubheadline');
+      lede.textContent=cfg.website_subheadline;
+      lede.removeAttribute('data-en'); lede.removeAttribute('data-es');
+    }
+    if(cfg.company_name) document.getElementById('brandName').textContent=cfg.company_name;
+    if(cfg.slogan) document.getElementById('siteSlogan').textContent='"'+cfg.slogan+'"';
+    if(cfg.service_area||cfg.office_hours||cfg.roadside_hours){
+      var ah=document.getElementById('areaHours');
+      ah.textContent=(cfg.service_area||'Memphis and surrounding areas')+', '+(cfg.roadside_hours||'24/7')+'. Office hours '+(cfg.office_hours||'Mon-Fri 7:30 a.m.-5:30 p.m.')+(cfg.office_closed?'; closed '+cfg.office_closed:'')+'; roadside service never closes.';
+      ah.removeAttribute('data-en'); ah.removeAttribute('data-es');
+    }
+    if(cfg.phone){
+      var digits=cfg.phone.replace(/[^0-9]/g,'');
+      document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.href='tel:+1'+digits.slice(-10);});
+      var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+      var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function(n){ if(n.nodeValue.indexOf('901-827-8981')>-1) n.nodeValue=n.nodeValue.split('901-827-8981').join(cfg.phone); });
+      document.querySelectorAll('[data-en],[data-es]').forEach(function(el){
+        ['data-en','data-es'].forEach(function(at){var v=el.getAttribute(at);if(v&&v.indexOf('901-827-8981')>-1)el.setAttribute(at,v.split('901-827-8981').join(cfg.phone));});
+      });
+    }
+    if(cfg.email){
+      document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
+        a.href='mailto:'+cfg.email;
+        if(a.textContent.indexOf('@')>-1) a.textContent=cfg.email;
+      });
+    }
+    cfg.services=(cfg.services||[]).filter(function(svc){return (svc.price_cents||0)>0;});
+    if(Array.isArray(cfg.services)&&cfg.services.length){
+      var cards=document.querySelectorAll('[data-service-card]');
+      cfg.services.slice(0,cards.length).forEach(function(svc,i){
+        var card=cards[i]; card.style.display='';
+        var name=card.querySelector('h3');
+        if(name&&svc.name){name.textContent=svc.name;name.removeAttribute('data-en');name.removeAttribute('data-es');}
+        var desc=card.querySelector('p');
+        if(desc&&svc.description){desc.textContent=svc.description;desc.removeAttribute('data-en');desc.removeAttribute('data-es');}
+        var pr=card.querySelector('[data-price]');
+        if(pr) pr.textContent='$'+Math.round((svc.price_cents||0)/100);
+      });
+      for(var i=cfg.services.length;i<cards.length;i++) cards[i].style.display='none';
+      var sel=document.getElementById('calcService');
+      sel.innerHTML='';
+      cfg.services.forEach(function(svc){
+        var o=document.createElement('option');
+        o.value=Math.round((svc.price_cents||0)/100);
+        o.textContent=svc.name; sel.appendChild(o);
+      });
+      renderCalc();
+    }
+  }
+  fetch(DISPATCH+'/api/tenant-config').then(function(r){return r.ok?r.json():null;}).then(applyConfig).catch(function(){});
   // Busy/answering status when reachable; static 24/7 pill otherwise.
   fetch(DISPATCH+'/api/grace/answering').then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d) return;
