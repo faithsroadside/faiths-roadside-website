@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://faiths-roadside-website.onrender.com/sitemap.xml
