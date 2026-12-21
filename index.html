@@ -21,7 +21,7 @@
 :root{--bg:#07030d;--panel:#12081f;--panel2:#1a0b2e;--purple:#a855f7;--violet:#7c3aed;--pink:#e879f9;--chrome:#e8e8f0;--muted:#b9a8d9;--line:rgba(168,85,247,.35);--green:#4ade80}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--chrome);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;padding-bottom:86px}
+body{background:var(--bg);color:var(--chrome);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 a{color:inherit}
 .promo-bar{display:none;text-align:center;font-weight:900;padding:12px 16px;background:linear-gradient(135deg,var(--violet),#9333ea);color:#fff}
 .topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;background:rgba(7,3,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -32,9 +32,9 @@ a{color:inherit}
 .langbtn{background:rgba(124,58,237,.12);border:1px solid var(--line);color:var(--chrome);font-weight:800;padding:9px 14px;border-radius:999px;cursor:pointer}
 .status-pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.9rem;color:var(--muted);background:rgba(124,58,237,.10)}
 .status-dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-.hero{position:relative;text-align:center;padding:0 0 8px}
-.hero img.banner{width:100%;height:auto;display:block}
-.hero-copy{max-width:900px;margin:0 auto;padding:28px 20px 8px}
+.hero{position:relative;text-align:center;padding:0 0 8px;background:#12081f}
+.hero img.banner{width:100%;height:auto;max-height:min(44svh,460px);aspect-ratio:16/9;object-fit:contain;object-position:center;display:block;background:#12081f}
+.hero-copy{max-width:900px;margin:0 auto;padding:18px 20px 8px}
 h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.15;margin-bottom:14px}
 h1 .glow{color:var(--pink);text-shadow:0 0 22px rgba(232,121,249,.65)}
 .lede{color:var(--muted);font-size:clamp(1rem,2.6vw,1.2rem);max-width:720px;margin:0 auto 22px}
@@ -90,12 +90,12 @@ details p{color:var(--muted);margin-top:8px}
 .final p{color:var(--muted);margin-bottom:22px}
 footer{text-align:center;color:var(--muted);padding:34px 20px 20px;font-size:.92rem}
 footer .slogan{color:var(--pink);font-style:italic;margin-bottom:8px}
-.grace-bubble{position:fixed;right:16px;bottom:96px;z-index:61;background:linear-gradient(135deg,var(--violet),#9333ea);color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:14px 20px;box-shadow:0 8px 26px rgba(168,85,247,.6)}
+.grace-bubble{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:61;background:linear-gradient(135deg,var(--violet),#9333ea);color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:14px 20px;box-shadow:0 8px 26px rgba(168,85,247,.6)}
 .sticky-call{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(7,3,13,.95);border-top:1px solid var(--line)}
 .sticky-call a{flex:1;text-align:center;text-decoration:none;font-weight:900;border-radius:14px;padding:15px 10px;font-size:1.05rem}
 .sticky-call .call{background:linear-gradient(135deg,var(--violet),#9333ea);color:#fff;box-shadow:0 0 18px rgba(168,85,247,.55)}
 .sticky-call .text{border:1px solid var(--line);color:var(--chrome);background:rgba(124,58,237,.12)}
-@media(max-width:720px){.about,.calc{grid-template-columns:1fr}.brand{font-size:.92rem}.grace-bubble{bottom:104px}}
+@media(max-width:720px){.about,.calc{grid-template-columns:1fr}.brand{font-size:.92rem}.grace-bubble{bottom:calc(104px + env(safe-area-inset-bottom))}.hero img.banner{max-height:32svh}.hero-copy{padding-top:14px}}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .card a,footer a{display:inline-block;padding:12px 6px;min-height:44px}
 .langbtn{min-height:44px}
@@ -172,7 +172,7 @@ details summary{padding:12px 4px;min-height:44px;cursor:pointer}
       <a href="mobile-oil-change.html" data-en="Learn more about mobile oil changes →" data-es="Más sobre aceite móvil →">Learn more about mobile oil changes →</a>
     </div>
   </div>
-  <div class="free">🎁 <b data-en="Complimentary tire air service with any service" data-es="Aire para llantas gratis con cualquier servicio">Complimentary tire air service with any service</b> — <span data-en="because getting you home safe is the whole point." data-es="porque llegar seguro a casa es lo importante.">because getting you home safe is the whole point.</span></div>
+  <div class="free">🎁 <b data-en="Complimentary air check on all your tires with every service — filled free if low, on us" data-es="Aire para llantas gratis con cualquier servicio">Complimentary air check on all your tires with every service — filled free if low, on us</b> — <span data-en="because getting you home safe is the whole point." data-es="porque llegar seguro a casa es lo importante.">because getting you home safe is the whole point.</span></div>
   <div class="section-cta"><a class="callbtn" href="https://faiths-roadside-dispatch.onrender.com/grace?src=WEB-SVC-CTA" data-en="💬 Chat with Grace / set up a call" data-es="💬 Hable con Grace / programe un servicio">💬 Chat with Grace / set up a call</a></div>
 </section>
 
@@ -405,12 +405,14 @@ details summary{padding:12px 4px;min-height:44px;cursor:pointer}
     }
     if(cfg.phone){
       var digits=cfg.phone.replace(/[^0-9]/g,'');
+      var d10=digits.slice(-10);
+      var phoneFmt=d10.length===10?d10.slice(0,3)+'-'+d10.slice(3,6)+'-'+d10.slice(6):cfg.phone;
       document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.href='tel:+1'+digits.slice(-10);});
       var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
       var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.forEach(function(n){ if(n.nodeValue.indexOf('901-827-8981')>-1) n.nodeValue=n.nodeValue.split('901-827-8981').join(cfg.phone); });
+      nodes.forEach(function(n){ if(n.nodeValue.indexOf('901-827-8981')>-1) n.nodeValue=n.nodeValue.split('901-827-8981').join(phoneFmt); });
       document.querySelectorAll('[data-en],[data-es]').forEach(function(el){
-        ['data-en','data-es'].forEach(function(at){var v=el.getAttribute(at);if(v&&v.indexOf('901-827-8981')>-1)el.setAttribute(at,v.split('901-827-8981').join(cfg.phone));});
+        ['data-en','data-es'].forEach(function(at){var v=el.getAttribute(at);if(v&&v.indexOf('901-827-8981')>-1)el.setAttribute(at,v.split('901-827-8981').join(phoneFmt));});
       });
     }
     if(cfg.email){
